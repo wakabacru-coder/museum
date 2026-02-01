@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ero Museum</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Zen+Antique+Soft&display=swap');
+
+        :root {
+            --theme-bg: #130307;
+            --theme-primary: #ff4081;
+            --theme-dark: #6a0b31;
+            --theme-light: #ff80ab;
+        }
+
+        body {
+            font-family: 'Zen Antique Soft', serif;
+            background-color: var(--theme-bg);
+            color: var(--theme-light);
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        /* --- UI Components --- */
+        .btn-erotic {
+            background: linear-gradient(145deg, #2d0a15, #150308);
+            border: 1px solid var(--theme-dark);
+            box-shadow: 2px 2px 5px #000, -1px -1px 2px #350d1a;
+            color: var(--theme-light);
+            transition: all 0.1s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 50;
+        }
+
+        .btn-erotic:hover:not(.active) {
+            box-shadow: 0 0 8px var(--theme-primary);
+            text-shadow: 0 0 5px var(--theme-primary);
+        }
+
+        .btn-erotic:active, .btn-erotic.active {
+            background: #0f0205;
+            box-shadow: inset 3px 3px 6px #000, inset -1px -1px 3px #2a0a12;
+            transform: translateY(1px);
+            border-color: var(--theme-primary);
+            color: #fff;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none; z-index: 10;
+        }
+        .screen.visible { display: flex; flex-direction: column; }
+
+        .canvas-area { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        
+        .art-object {
+            position: absolute;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 100% 100%;
+            pointer-events: auto;
+            transition: filter 0.3s;
+            cursor: move;
+        }
+
+        /* Lock Icon inside Art Object */
+        .art-object.locked::before {
+            content: '\f023';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            color: var(--theme-primary);
+            font-size: 14px;
+            z-index: 10;
+            text-shadow: 0 0 4px #000;
+        }
+
+        /* Pop Tool Cursor */
+        .cursor-pop { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%23ff4081"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>') 16 16, auto !important; }
+
+        .ero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            mix-blend-mode: color-burn;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* --- Multi-Range Slider --- */
+        .range-container { position: relative; width: 100%; height: 24px; }
+        .range-container input[type=range] {
+            position: absolute;
+            width: 100%;
+            pointer-events: none;
+            appearance: none;
+            background: none;
+            z-index: 10; /* Make sure thumbs are on top */
+        }
+        .range-container input[type=range]::-webkit-slider-thumb {
+            pointer-events: auto;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--theme-primary);
+            cursor: pointer;
+            box-shadow: 0 0 5px #000;
+        }
+        .range-track {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            height: 4px;
+            background: #330c1a;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        /* Shrapnel / Burst Effect */
+        .shrapnel {
+            position: fixed;
+            pointer-events: none;
+            background-size: cover;
+            z-index: 9998;
+            animation: shrapnel-anim 0.8s ease-out forwards;
+        }
+        @keyframes shrapnel-anim {
+            to { transform: translate(var(--tw-x), var(--tw-y)) rotate(var(--tw-r)) scale(0); opacity: 0; }
+        }
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            animation: particle-anim 0.6s ease-out forwards;
+        }
+        @keyframes particle-anim {
+            to { transform: translate(var(--tw-x), var(--tw-y)) scale(0); opacity: 0; }
+        }
+
+        .counter-board {
+            background: #000;
+            border: 2px solid var(--theme-dark);
+            color: var(--theme-primary);
+            font-family: monospace;
+            text-shadow: 0 0 5px var(--theme-primary);
+        }
+
+        /* --- Frames --- */
+        .frame-none { border: none; }
+        .frame-rose { border: 6px solid #ff4081; box-shadow: inset 0 0 5px #000; }
+        .frame-gold { border: 10px double #d4af37; }
+        .frame-silk { border: 8px solid #4a0f20; }
+        .frame-neon { border: 4px solid #ff00ff; box-shadow: 0 0 15px #ff00ff; }
+        .frame-wood { border: 12px solid #2b1108; }
+
+        /* --- Filters --- */
+        .filter-none { filter: none; }
+        .filter-pinky { filter: saturate(1.4) hue-rotate(-10deg) brightness(0.9); }
+        .filter-deep { filter: contrast(1.3) brightness(0.7) saturate(0.8); }
+        .filter-dream { filter: blur(0.5px) contrast(1.1) brightness(1.1); }
+        .filter-midnight { filter: invert(0.1) contrast(1.2) brightness(0.6); }
+        .filter-glitch { filter: contrast(1.5) saturate(2) hue-rotate(45deg); }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="app" class="relative w-full h-screen bg-black overflow-hidden">
+
+        <!-- HOME -->
+        <div id="home-screen" class="screen visible items-center justify-center bg-[#130307]">
+            <h1 class="text-pink-500 text-6xl font-bold mb-20 tracking-tighter drop-shadow-[0_0_10px_#ff4081]">ERO MUSEUM</h1>
+            <div class="flex flex-col md:flex-row gap-8">
+                <button onclick="app.changeMode('RANDOM')" class="btn-erotic w-64 h-24 text-2xl font-bold rounded-lg gap-3">
+                    <i class="fa-solid fa-shuffle"></i> RANDOM
+                </button>
+                <button onclick="app.changeMode('GALLERY')" class="btn-erotic w-64 h-24 text-2xl font-bold rounded-lg gap-3">
+                    <i class="fa-solid fa-images"></i> GALLERY
+                </button>
+            </div>
+            <button onclick="app.toggleFullscreen()" class="btn-erotic absolute bottom-8 right-8 w-14 h-14 rounded-full text-xl">
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+
+        <!-- RANDOM SCREEN -->
+        <div id="random-screen" class="screen">
+            <div id="random-canvas" class="canvas-area bg-[#0a0104]"></div>
+            
+            <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-50">
+                <div class="pointer-events-auto">
+                    <button onclick="app.toggleMenu()" class="btn-erotic w-12 h-12 rounded"><i class="fa-solid fa-bars"></i></button>
+                </div>
+                
+                <div class="pointer-events-auto flex items-center gap-4 mx-auto">
+                    <button id="play-btn" onclick="app.togglePlay()" class="btn-erotic w-28 h-12 rounded font-bold text-green-400">START</button>
+                    <div class="flex gap-2 p-1 bg-[#130307] rounded-full border border-pink-900 shadow-xl">
+                        <button onclick="app.setTool('PICK')" data-tool="PICK" class="tool-btn btn-erotic w-12 h-12 rounded-full active"><i class="fa-solid fa-hand-pointer"></i></button>
+                        <button onclick="app.setTool('LOCK')" data-tool="LOCK" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-lock"></i></button>
+                        <button onclick="app.setTool('POP')" data-tool="POP" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-trash-can"></i></button>
+                        <button onclick="app.setTool('SOLO')" data-tool="SOLO" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-eye"></i></button>
+                    </div>
+                </div>
+
+                <div class="pointer-events-auto">
+                    <button onclick="app.changeMode('HOME')" class="btn-erotic w-12 h-12 rounded"><i class="fa-solid fa-house"></i></button>
+                </div>
+            </div>
+
+            <!-- RANDOM MENU -->
+            <div id="side-menu" class="absolute top-0 left-0 w-80 h-full bg-[#130307f0] border-r border-pink-900 z-[60] transform -translate-x-full transition-transform duration-300 p-6 overflow-y-auto">
+                <div class="flex justify-end mb-2">
+                    <button onclick="app.toggleMenu()" class="text-pink-300 hover:text-white text-2xl p-2"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="counter-board w-full p-3 rounded mb-6 flex flex-col items-center">
+                    <span class="text-[10px] opacity-70">DISPLAYED IMAGES</span>
+                    <span id="canvas-counter" class="text-3xl font-bold italic">0000</span>
+                </div>
+
+                <div id="menu-upload" onclick="document.getElementById('file-input').click()" 
+                     class="w-full h-24 mb-6 border-2 border-dashed border-pink-900 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:bg-pink-900/20 transition-colors">
+                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-pink-500 mb-2"></i>
+                    <span class="text-[10px] text-pink-300">UPLOAD (DRAG & DROP)</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2"><span>不透明度</span><span id="label-opacity">100%</span></div>
+                        <input type="range" class="w-full accent-pink-500" min="10" max="100" value="100" oninput="app.setParam('opacity', this.value)">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2"><span>表示間隔</span><span id="label-interval">1.0s</span></div>
+                        <input type="range" class="w-full accent-pink-500" min="0.1" max="5.0" step="0.1" value="1.0" oninput="app.setParam('interval', this.value)">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2"><span>エロ加工度</span><span id="label-ero">0%</span></div>
+                        <input type="range" class="w-full accent-pink-500" min="0" max="100" value="0" oninput="app.setParam('eroDegree', this.value)">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2"><span>サイズ範囲 (px)</span><span id="label-size">100 - 300</span></div>
+                        <div class="range-container">
+                            <div class="range-track"></div>
+                            <input type="range" id="size-min" min="50" max="800" value="100" oninput="app.updateSizeRange()">
+                            <input type="range" id="size-max" min="50" max="800" value="300" oninput="app.updateSizeRange()">
+                        </div>
+                    </div>
+
+                    <div id="preset-groups" class="space-y-6 pt-4 border-t border-pink-900/50"></div>
+
+                    <div class="grid grid-cols-2 gap-2 pt-4">
+                        <button onclick="app.randomizeParams()" class="btn-erotic h-10 text-[10px]">RANDOMIZE</button>
+                        <button onclick="app.clearCanvas()" class="btn-erotic h-10 text-[10px] text-red-400">CLEAR ALL</button>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="app.toggleFullscreen()" class="btn-erotic absolute bottom-4 right-4 w-12 h-12 rounded-full"><i class="fa-solid fa-expand"></i></button>
+        </div>
+
+        <!-- GALLERY SCREEN -->
+        <div id="gallery-screen" class="screen">
+            <div id="gallery-canvas" class="canvas-area bg-[#070103]"></div>
+            <button onclick="app.changeMode('HOME')" class="btn-erotic absolute top-4 right-4 w-12 h-12 rounded"><i class="fa-solid fa-house"></i></button>
+
+            <div class="absolute bottom-0 left-0 w-full h-24 bg-[#130307e6] border-t border-pink-900 flex items-center px-4 gap-3 z-50 overflow-x-auto">
+                <button onclick="document.getElementById('file-input').click()" class="palette-item w-[70px] h-[70px] flex flex-col items-center justify-center bg-[#2d0a15] text-pink-500 shrink-0 border border-pink-900">
+                    <i class="fa-solid fa-plus text-xl"></i>
+                    <span class="text-[8px]">UPLOAD</span>
+                </button>
+                <div id="palette-list" class="flex gap-2"></div>
+                <button onclick="app.toggleFullscreen()" class="btn-erotic ml-auto w-12 h-12 rounded-lg shrink-0"><i class="fa-solid fa-expand"></i></button>
+            </div>
+        </div>
+
+        <!-- SOLO SCREEN -->
+        <div id="solo-screen" class="screen bg-black">
+            <button onclick="app.exitSolo()" class="btn-erotic absolute top-4 right-4 w-12 h-12 rounded z-[80] text-red-500 border-red-900">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="flex h-full w-full">
+                <div class="w-80 bg-[#130307] border-r border-pink-900 p-6 flex flex-col z-[70]">
+                    <h2 class="text-xl font-bold text-pink-500 mb-8">SOLO EDIT</h2>
+                    
+                    <div class="mb-6 pb-6 border-b border-pink-900/50">
+                        <div class="flex justify-between text-[10px] mb-2"><span>エロ加工度</span><span id="label-solo-ero">0%</span></div>
+                        <input type="range" id="solo-ero-input" class="w-full accent-pink-500" min="0" max="100" value="0" oninput="app.setSoloEro(this.value)">
+                    </div>
+
+                    <div id="solo-presets" class="space-y-6 flex-1 overflow-y-auto pr-2"></div>
+                </div>
+                <div id="solo-viewport" class="flex-1 relative flex items-center justify-center overflow-hidden">
+                    <div id="solo-img-container" class="relative transition-transform duration-100 ease-out origin-center"></div>
+                </div>
+            </div>
+
+            <button onclick="app.toggleFullscreen()" class="btn-erotic absolute bottom-4 right-4 w-12 h-12 rounded-full z-[80]"><i class="fa-solid fa-expand"></i></button>
+        </div>
+
+    </div>
+
+    <input type="file" id="file-input" class="hidden" multiple accept="image/*" onchange="app.handleFiles(this.files)">
+
+    <script>
+        const app = {
+            mode: 'HOME',
+            prevMode: 'HOME',
+            isPlaying: false,
+            images: [],
+            params: {
+                opacity: 100, interval: 1000, sizeMin: 100, sizeMax: 300, eroDegree: 0,
+                filter: 'filter-none', frame: 'frame-none', animIn: 'none', animLoop: 'none'
+            },
+            currentTool: 'PICK',
+            intervalId: null,
+            zIndexCounter: 100,
+            soloTarget: null,
+            soloZoom: 1,
+            burstInterval: null,
+            mx: 0, my: 0,
+
+            init() {
+                this.renderPresets('preset-groups', true);
+                this.setupCoreEvents();
+                this.updateCounter();
+            },
+
+            getPresetConfig() {
+                return {
+                    filter: { title: 'エフェクト', opts: ['filter-pinky', 'filter-deep', 'filter-dream', 'filter-midnight', 'filter-glitch', 'filter-none'], 
+                             names: ['桃酔', '淫夜', '白昼夢', '月蝕', '乱躁', 'OFF'] },
+                    frame: { title: '額縁', opts: ['frame-rose', 'frame-gold', 'frame-silk', 'frame-neon', 'frame-wood', 'frame-none'], 
+                             names: ['薔薇', '金細工', '緋絹', '淫光', '骨董', 'OFF'] },
+                    animIn: { title: '登場アニメ', opts: ['anim-in-kibin', 'anim-in-nettori', 'anim-in-shizuku', 'none'], 
+                              names: ['機敏', 'ねっとり', '雫', 'OFF'] },
+                    animLoop: { title: '表示後アニメ', opts: ['anim-loop-yure', 'anim-loop-kodou', 'anim-loop-merome', 'none'], 
+                               names: ['揺らぎ', '鼓動', '目眩', 'OFF'] }
+                };
+            },
+
+            renderPresets(containerId, includeAnims) {
+                const config = this.getPresetConfig();
+                const container = document.getElementById(containerId);
+                container.innerHTML = '';
+                Object.keys(config).forEach(key => {
+                    if (!includeAnims && (key === 'animIn' || key === 'animLoop')) return;
+                    const group = config[key];
+                    const div = document.createElement('div');
+                    div.innerHTML = `<h3 class="text-[10px] text-pink-400 font-bold mb-3">${group.title}</h3>`;
+                    const grid = document.createElement('div');
+                    grid.className = 'grid grid-cols-2 gap-2';
+                    group.opts.forEach((opt, idx) => {
+                        const btn = document.createElement('button');
+                        btn.className = `btn-erotic h-9 text-[10px] rounded ${this.params[key] === opt ? 'active' : ''}`;
+                        btn.innerText = group.names[idx];
+                        btn.onclick = () => {
+                            Array.from(grid.children).forEach(b => b.classList.remove('active'));
+                            btn.classList.add('active');
+                            this.params[key] = opt;
+                            if(this.mode === 'SOLO') this.applySoloChanges();
+                        };
+                        grid.appendChild(btn);
+                    });
+                    div.appendChild(grid);
+                    container.appendChild(div);
+                });
+            },
+
+            changeMode(m) {
+                if (this.mode !== 'SOLO') this.prevMode = this.mode;
+                if(this.mode === 'RANDOM' && m !== 'SOLO') this.togglePlay(false);
+                this.mode = m;
+                document.querySelectorAll('.screen').forEach(s => s.classList.remove('visible'));
+                document.getElementById(`${m.toLowerCase()}-screen`).classList.add('visible');
+            },
+
+            togglePlay(force) {
+                this.isPlaying = (force !== undefined) ? force : !this.isPlaying;
+                const btn = document.getElementById('play-btn');
+                if (this.isPlaying) {
+                    if (this.images.length === 0) { this.isPlaying = false; return; }
+                    btn.innerText = "STOP"; btn.classList.replace('text-green-400', 'text-red-500'); btn.classList.add('active');
+                    this.startInterval();
+                } else {
+                    btn.innerText = "START"; btn.classList.replace('text-red-500', 'text-green-400'); btn.classList.remove('active');
+                    clearInterval(this.intervalId);
+                }
+            },
+
+            startInterval() {
+                clearInterval(this.intervalId);
+                this.intervalId = setInterval(() => this.spawnImage(), this.params.interval);
+            },
+
+            updateCounter() {
+                const count = document.getElementById('random-canvas').children.length;
+                document.getElementById('canvas-counter').innerText = count.toString().padStart(4, '0');
+            },
+
+            spawnImage() {
+                const src = this.images[Math.floor(Math.random() * this.images.length)];
+                const img = new Image();
+                img.src = src;
+                img.onload = () => {
+                    const aspect = img.width / img.height;
+                    const baseSize = Math.random() * (this.params.sizeMax - this.params.sizeMin) + this.params.sizeMin;
+                    let w, h;
+                    if(aspect >= 1) { w = baseSize; h = baseSize / aspect; }
+                    else { h = baseSize; w = baseSize * aspect; }
+
+                    const obj = document.createElement('div');
+                    obj.className = `art-object ${this.params.frame} ${this.params.filter} ${this.params.animIn} ${this.params.animLoop}`;
+                    const x = Math.random() * (window.innerWidth - w);
+                    const y = Math.random() * (window.innerHeight - h);
+                    const rot = (Math.random() * 20) - 10;
+
+                    Object.assign(obj.style, {
+                        width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px',
+                        backgroundImage: `url(${src})`, zIndex: this.zIndexCounter++,
+                        opacity: this.params.opacity / 100, transform: `rotate(${rot}deg)`
+                    });
+
+                    const overlay = document.createElement('div');
+                    overlay.className = 'ero-overlay';
+                    const p = this.params.eroDegree / 100;
+                    overlay.style.backgroundColor = `rgba(255, 20, 100, ${p})`;
+                    overlay.style.display = p > 0 ? 'block' : 'none';
+                    obj.appendChild(overlay);
+
+                    this.attachEvents(obj);
+                    document.getElementById('random-canvas').appendChild(obj);
+                    this.updateCounter();
+                    
+                    if(document.getElementById('random-canvas').children.length > 1000) {
+                        document.getElementById('random-canvas').firstChild.remove();
+                        this.updateCounter();
+                    }
+                };
+            },
+
+            attachEvents(el) {
+                el.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    if(this.currentTool === 'LOCK') { el.classList.toggle('locked'); return; }
+                    if(el.classList.contains('locked') && this.currentTool !== 'PICK') return;
+
+                    if(this.currentTool === 'POP') { this.burstEffect(el, e.clientX, e.clientY); return; }
+                    if(this.currentTool === 'SOLO') { this.enterSolo(el); return; }
+                    if(this.currentTool === 'PICK') this.startDrag(e, el);
+                });
+
+                el.addEventListener('wheel', (e) => {
+                    if(this.mode !== 'RANDOM') return;
+                    e.preventDefault();
+                    const scaleChange = e.deltaY < 0 ? 1.05 : 0.95;
+                    const rect = el.getBoundingClientRect();
+                    el.style.width = (rect.width * scaleChange) + 'px';
+                    el.style.height = (rect.height * scaleChange) + 'px';
+                }, {passive: false});
+            },
+
+            burstEffect(el, x, y) {
+                const rect = el.getBoundingClientRect();
+                const src = el.style.backgroundImage;
+                
+                // Heart Crack Effect
+                const b = document.createElement('div');
+                b.className = 'fixed pointer-events-none z-[10000] text-pink-500 text-3xl';
+                b.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
+                b.style.left = x+'px'; b.style.top = y+'px';
+                b.style.transform = 'translate(-50%, -50%)';
+                document.body.appendChild(b);
+                let s = 1, o = 1;
+                const heartAnim = setInterval(() => {
+                    s += 0.4; o -= 0.1;
+                    b.style.transform = `translate(-50%, -50%) scale(${s})`;
+                    b.style.opacity = o;
+                    if(o<=0) { clearInterval(heartAnim); b.remove(); }
+                }, 30);
+
+                // Shrapnel / Fragmentation Effect
+                const rows = 3, cols = 3;
+                const sw = rect.width / cols;
+                const sh = rect.height / rows;
+                for(let r=0; r<rows; r++) {
+                    for(let c=0; c<cols; c++) {
+                        const frag = document.createElement('div');
+                        frag.className = 'shrapnel';
+                        Object.assign(frag.style, {
+                            width: sw + 'px', height: sh + 'px',
+                            left: (rect.left + c * sw) + 'px',
+                            top: (rect.top + r * sh) + 'px',
+                            backgroundImage: src,
+                            backgroundPosition: `${-c * sw}px ${-r * sh}px`,
+                            backgroundSize: `${rect.width}px ${rect.height}px`
+                        });
+                        const angle = Math.random() * Math.PI * 2;
+                        const dist = 100 + Math.random() * 200;
+                        frag.style.setProperty('--tw-x', Math.cos(angle) * dist + 'px');
+                        frag.style.setProperty('--tw-y', Math.sin(angle) * dist + 'px');
+                        frag.style.setProperty('--tw-r', (Math.random() * 360) + 'deg');
+                        document.body.appendChild(frag);
+                        setTimeout(() => frag.remove(), 800);
+                    }
+                }
+
+                // Small particles
+                for(let i=0; i<10; i++){
+                    const p = document.createElement('div');
+                    p.className = 'particle w-2 h-2 bg-pink-400 rounded-full';
+                    const angle = (Math.PI * 2 / 10) * i;
+                    const dist = 60 + Math.random() * 60;
+                    p.style.left = x + 'px';
+                    p.style.top = y + 'px';
+                    p.style.setProperty('--tw-x', Math.cos(angle) * dist + 'px');
+                    p.style.setProperty('--tw-y', Math.sin(angle) * dist + 'px');
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 600);
+                }
+
+                el.remove();
+                this.updateCounter();
+            },
+
+            startDrag(e, el) {
+                const rect = el.getBoundingClientRect();
+                const offset = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+                el.style.zIndex = 100000;
+                const move = (ev) => { el.style.left = (ev.clientX - offset.x) + 'px'; el.style.top = (ev.clientY - offset.y) + 'px'; };
+                const up = () => { el.style.zIndex = this.zIndexCounter++; document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); };
+                document.addEventListener('pointermove', move);
+                document.addEventListener('pointerup', up);
+            },
+
+            enterSolo(target) {
+                this.togglePlay(false);
+                this.soloTarget = target;
+                const canvasId = this.prevMode === 'RANDOM' ? 'random-canvas' : 'gallery-canvas';
+                Array.from(document.getElementById(canvasId).children).forEach(c => c.style.visibility = 'hidden');
+                target.style.visibility = 'visible';
+
+                const overlay = target.querySelector('.ero-overlay');
+                const currentEro = overlay ? (parseFloat(overlay.style.backgroundColor.split(',')[3]) * 100 || 0) : 0;
+                document.getElementById('solo-ero-input').value = currentEro;
+                document.getElementById('label-solo-ero').innerText = Math.round(currentEro) + '%';
+
+                this.changeMode('SOLO');
+                this.renderPresets('solo-presets', false);
+                this.soloZoom = 1;
+                const container = document.getElementById('solo-img-container');
+                container.innerHTML = '';
+                const clone = target.cloneNode(true);
+                clone.className = `art-object ${this.params.frame} ${this.params.filter}`;
+                Object.assign(clone.style, { position: 'relative', left: '0', top: '0', transform: 'none' });
+                container.appendChild(clone);
+                container.style.transform = 'scale(1)';
+            },
+
+            setSoloEro(v) {
+                if(!this.soloTarget) return;
+                const p = v / 100;
+                document.getElementById('label-solo-ero').innerText = v + '%';
+                const overlay = this.soloTarget.querySelector('.ero-overlay');
+                const cloneOverlay = document.getElementById('solo-img-container').firstChild.querySelector('.ero-overlay');
+                [overlay, cloneOverlay].forEach(o => {
+                    if (o) {
+                        o.style.backgroundColor = `rgba(255, 20, 100, ${p})`;
+                        o.style.display = p > 0 ? 'block' : 'none';
+                    }
+                });
+            },
+
+            applySoloChanges() {
+                if(!this.soloTarget) return;
+                const soloImg = document.getElementById('solo-img-container').firstChild;
+                const config = this.getPresetConfig();
+                Object.keys(config).forEach(k => {
+                    config[k].opts.forEach(opt => {
+                        soloImg.classList.remove(opt);
+                        this.soloTarget.classList.remove(opt);
+                    });
+                });
+                soloImg.classList.add(this.params.filter, this.params.frame);
+                this.soloTarget.classList.add(this.params.filter, this.params.frame);
+            },
+
+            exitSolo() {
+                const canvasId = this.prevMode === 'RANDOM' ? 'random-canvas' : 'gallery-canvas';
+                Array.from(document.getElementById(canvasId).children).forEach(c => c.style.visibility = 'visible');
+                this.changeMode(this.prevMode);
+            },
+
+            handleFiles(files) {
+                Array.from(files).forEach(f => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { this.images.push(e.target.result); this.addPalette(e.target.result); };
+                    reader.readAsDataURL(f);
+                });
+            },
+
+            addPalette(src) {
+                const div = document.createElement('div');
+                div.className = 'palette-item w-[70px] h-[70px] bg-cover bg-center shrink-0 border border-pink-900 rounded cursor-grab';
+                div.style.backgroundImage = `url(${src})`;
+                div.addEventListener('pointerdown', (e) => {
+                    if(e.button === 2) return;
+                    const ghost = div.cloneNode(true);
+                    Object.assign(ghost.style, { position: 'fixed', zIndex: 10000, pointerEvents: 'none' });
+                    document.body.appendChild(ghost);
+                    const move = (ev) => { ghost.style.left = (ev.clientX - 35) + 'px'; ghost.style.top = (ev.clientY - 35) + 'px'; };
+                    const up = (ev) => {
+                        document.body.removeChild(ghost);
+                        const canvas = document.getElementById('gallery-canvas');
+                        const rect = canvas.getBoundingClientRect();
+                        if(ev.clientY < rect.bottom && ev.clientY > rect.top) this.spawnGalleryImg(src, ev.clientX, ev.clientY);
+                        document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+                    };
+                    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+                });
+                div.oncontextmenu = (e) => { e.preventDefault(); if(confirm("パレットから削除しますか？")) div.remove(); };
+                document.getElementById('palette-list').appendChild(div);
+            },
+
+            spawnGalleryImg(src, x, y) {
+                const img = new Image();
+                img.src = src;
+                img.onload = () => {
+                    const aspect = img.width / img.height;
+                    const w = 300, h = 300 / aspect;
+                    const obj = document.createElement('div');
+                    obj.className = 'art-object frame-none filter-none';
+                    Object.assign(obj.style, { width: w+'px', height: h+'px', left: (x-w/2)+'px', top: (y-h/2)+'px', backgroundImage: `url(${src})`, zIndex: this.zIndexCounter++ });
+                    const overlay = document.createElement('div');
+                    overlay.className = 'ero-overlay'; overlay.style.display = 'none';
+                    obj.appendChild(overlay);
+                    obj.addEventListener('wheel', (e) => {
+                        e.preventDefault();
+                        const s = e.deltaY < 0 ? 1.1 : 0.9;
+                        const r = obj.getBoundingClientRect();
+                        obj.style.width = (r.width*s)+'px'; obj.style.height = (r.height*s)+'px';
+                    }, {passive: false});
+                    obj.oncontextmenu = (e) => { e.preventDefault(); obj.remove(); };
+                    obj.ondblclick = () => this.enterSolo(obj);
+                    obj.addEventListener('pointerdown', (e) => { if(e.button!==2) this.startDrag(e, obj); });
+                    document.getElementById('gallery-canvas').appendChild(obj);
+                }
+            },
+
+            setParam(k, v) {
+                this.params[k] = parseFloat(v);
+                let l = v;
+                if(k === 'interval') { l += 's'; this.params.interval = v*1000; if(this.isPlaying) this.startInterval(); }
+                if(k === 'opacity' || k === 'eroDegree') l += '%';
+                document.getElementById(`label-${k === 'eroDegree' ? 'ero' : k}`).innerText = l;
+            },
+
+            updateSizeRange() {
+                const minEl = document.getElementById('size-min');
+                const maxEl = document.getElementById('size-max');
+                const minVal = parseInt(minEl.value);
+                const maxVal = parseInt(maxEl.value);
+                this.params.sizeMin = Math.min(minVal, maxVal);
+                this.params.sizeMax = Math.max(minVal, maxVal);
+                document.getElementById('label-size').innerText = `${this.params.sizeMin} - ${this.params.sizeMax}`;
+            },
+
+            toggleMenu() { document.getElementById('side-menu').classList.toggle('-translate-x-full'); },
+            
+            setTool(t) {
+                this.currentTool = t;
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === t));
+                document.getElementById('random-canvas').classList.toggle('cursor-pop', t === 'POP');
+            },
+
+            toggleFullscreen() {
+                if(!document.fullscreenElement) document.documentElement.requestFullscreen();
+                else document.exitFullscreen();
+            },
+
+            randomizeParams() {
+                document.querySelectorAll('#preset-groups button').forEach(b => { if(Math.random() > 0.8) b.click(); });
+            },
+
+            clearCanvas() {
+                document.getElementById('random-canvas').innerHTML = '';
+                this.updateCounter();
+            },
+
+            setupCoreEvents() {
+                const dropZone = document.getElementById('menu-upload');
+                dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('bg-pink-900/40'); });
+                dropZone.addEventListener('dragleave', () => dropZone.classList.remove('bg-pink-900/40'));
+                dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('bg-pink-900/40'); this.handleFiles(e.dataTransfer.files); });
+
+                document.addEventListener('mousedown', (e) => {
+                    if(this.mode === 'RANDOM' && e.button === 1) {
+                        e.preventDefault();
+                        this.burstInterval = setInterval(() => {
+                            const el = document.elementFromPoint(this.mx, this.my);
+                            if(el && el.classList.contains('art-object') && !el.classList.contains('locked')) {
+                                this.burstEffect(el, this.mx, this.my);
+                            }
+                        }, 50);
+                    }
+                });
+                document.addEventListener('mouseup', (e) => { if(e.button === 1) clearInterval(this.burstInterval); });
+                document.addEventListener('mousemove', (e) => { this.mx = e.clientX; this.my = e.clientY; });
+
+                document.getElementById('solo-viewport').addEventListener('wheel', (e) => {
+                    if(this.mode !== 'SOLO') return;
+                    e.preventDefault();
+                    this.soloZoom = Math.max(0.1, this.soloZoom + (e.deltaY < 0 ? 0.1 : -0.1));
+                    document.getElementById('solo-img-container').style.transform = `scale(${this.soloZoom})`;
+                }, {passive: false});
+            }
+        };
+
+        window.onload = () => app.init();
+    </script>
+</body>
+</html>
