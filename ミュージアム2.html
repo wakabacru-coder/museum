@@ -71,10 +71,9 @@
             background-size: 100% 100%;
             pointer-events: auto;
             transition: filter 0.3s;
-            cursor: move;
+            cursor: inherit;
         }
 
-        /* Lock Icon inside Art Object */
         .art-object.locked::before {
             content: '\f023';
             font-family: 'Font Awesome 6 Free';
@@ -88,8 +87,11 @@
             text-shadow: 0 0 4px #000;
         }
 
-        /* Pop Tool Cursor */
-        .cursor-pop { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%23ff4081"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>') 16 16, auto !important; }
+        /* Custom Cursors */
+        .cursor-pick { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%23ff4081"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 3-2.74 3-2.74.53-.53 1.39-.53 1.91 0 .53.53.53 1.39 0 1.91l-4.5 4.5c-.75.75-1.8 1.13-2.88 1.05-1.55-.12-2.9-1.07-3.66-2.43L6.15 10.7c-.36-.62-.15-1.41.47-1.77.62-.36 1.41-.15 1.77.47l.61 1.06V11.24z"/></svg>') 16 16, auto !important; }
+        .cursor-lock { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%23ff4081"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm9 14H6V10h12v10zm-6-3c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>') 16 16, auto !important; }
+        .cursor-pop { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 512 512" fill="%23ff4081"><path d="M448 88.5C405 50.8 340.9 44.2 288 71.9l-22.3 11.6c-5.9 3.1-13.4 3.1-19.3 0L224 71.9C171.1 44.2 107 50.8 64 88.5 17.6 129.5 0 187.9 0 248c0 36.3 11.8 70.4 33.3 98.4l198 215.1c11.9 12.9 31.6 12.9 43.5 0l198-215.1c21.5-28 33.3-62.1 33.3-98.4 0-60.1-17.6-118.5-64-159.5zm-59.5 220l-123 133.7c-4.8 5.2-12.7 5.2-17.5 0L125 308.5c-14.8-19.2-22.7-42.5-22.7-66.5 0-40.4 12-80 43.3-107.5 28.5-25 68.8-29.4 104-11l14.7 7.7 15.6-36.5c3.2-7.5 13.7-8.1 17.8-.9l35 61.2c2.4 4.2 1.3 9.6-2.5 12.6l-38.3 30.7c-5.7 4.6-14-1.1-11.4-8L294 157.6l-20-35-18.1 42.1c-2.4 5.6-7.8 9.2-13.9 9.2H216c-6.6 0-12-5.4-12-12s5.4-12 12-12h17.1l11.4-26.6c-17.5-8.2-37.4-8.8-55.5-1.5-27.1 11-46 36.4-46 66.2 0 17.1 5.4 33.7 15.5 46.8L256 362l97.5-106c10.1-13.1 15.5-29.7 15.5-46.8 0-29.8-18.9-55.2-46-66.2-6.5-2.6-13.4-4.2-20.4-4.6l5.7-27.3c42.1 4.5 80.6 28.1 100 66.2 10.4 20.3 15.7 43 15.7 65.7 0 24-7.9 47.3-22.7 66.5z"/></svg>') 16 16, auto !important; }
+        .cursor-solo { cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="%23ff4081"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>') 16 16, auto !important; }
 
         .ero-overlay {
             position: absolute;
@@ -99,7 +101,6 @@
             z-index: 2;
         }
 
-        /* --- Multi-Range Slider --- */
         .range-container { position: relative; width: 100%; height: 24px; }
         .range-container input[type=range] {
             position: absolute;
@@ -107,7 +108,7 @@
             pointer-events: none;
             appearance: none;
             background: none;
-            z-index: 10; /* Make sure thumbs are on top */
+            z-index: 10;
         }
         .range-container input[type=range]::-webkit-slider-thumb {
             pointer-events: auto;
@@ -129,7 +130,6 @@
             z-index: 1;
         }
 
-        /* Shrapnel / Burst Effect */
         .shrapnel {
             position: fixed;
             pointer-events: none;
@@ -174,15 +174,46 @@
         .filter-dream { filter: blur(0.5px) contrast(1.1) brightness(1.1); }
         .filter-midnight { filter: invert(0.1) contrast(1.2) brightness(0.6); }
         .filter-glitch { filter: contrast(1.5) saturate(2) hue-rotate(45deg); }
+
+        /* --- Animations --- */
+        .anim-in-kibin { animation: inKibin 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes inKibin { 0% { transform: rotate(var(--rot, 0deg)) scale(0); opacity: 0; } 100% { transform: rotate(var(--rot, 0deg)) scale(1); opacity: 1; } }
+
+        .anim-in-nettori { animation: inNettori 1s ease-out forwards; }
+        @keyframes inNettori { 0% { transform: rotate(var(--rot, 0deg)) translateY(50px); opacity: 0; } 100% { transform: rotate(var(--rot, 0deg)) translateY(0); opacity: 1; } }
+
+        .anim-in-shizuku { animation: inShizuku 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        @keyframes inShizuku { 0% { transform: rotate(var(--rot, 0deg)) translateY(-100px) scaleY(1.2); opacity: 0; } 60% { transform: rotate(var(--rot, 0deg)) translateY(10px) scaleY(0.9); opacity: 1; } 100% { transform: rotate(var(--rot, 0deg)) translateY(0) scaleY(1); opacity: 1; } }
+
+        .anim-in-fuwari { animation: inFuwari 1.2s ease-in-out forwards; }
+        @keyframes inFuwari { 0% { transform: rotate(var(--rot, 0deg)) scale(0.9); opacity: 0; } 100% { transform: rotate(var(--rot, 0deg)) scale(1); opacity: 1; } }
+
+        .anim-in-zoom { animation: inZoom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+        @keyframes inZoom { 0% { transform: rotate(var(--rot, 0deg)) scale(0.2); opacity: 0; } 100% { transform: rotate(var(--rot, 0deg)) scale(1); opacity: 1; } }
+
+        .anim-loop-yure { animation: loopYure 3s ease-in-out infinite alternate; }
+        @keyframes loopYure { from { transform: rotate(calc(var(--rot, 0deg) - 3deg)); } to { transform: rotate(calc(var(--rot, 0deg) + 3deg)); } }
+
+        .anim-loop-kodou { animation: loopKodou 1.5s ease-in-out infinite; }
+        @keyframes loopKodou { 0% { transform: rotate(var(--rot, 0deg)) scale(1); } 15% { transform: rotate(var(--rot, 0deg)) scale(1.05); } 30% { transform: rotate(var(--rot, 0deg)) scale(1); } 100% { transform: rotate(var(--rot, 0deg)) scale(1); } }
+
+        .anim-loop-merome { animation: loopMerome 4s linear infinite; }
+        @keyframes loopMerome { 0% { transform: rotate(var(--rot, 0deg)) scale(1); opacity: 1; } 50% { transform: rotate(calc(var(--rot, 0deg) + 5deg)) scale(1.02); opacity: 0.8; } 100% { transform: rotate(var(--rot, 0deg)) scale(1); opacity: 1; } }
+
+        .anim-loop-fuwa { animation: loopFuwa 4s ease-in-out infinite alternate; }
+        @keyframes loopFuwa { from { transform: rotate(var(--rot, 0deg)) translateY(-10px); } to { transform: rotate(var(--rot, 0deg)) translateY(10px); } }
+
+        .anim-loop-spin { animation: loopSpin 12s linear infinite; }
+        @keyframes loopSpin { from { transform: rotate(var(--rot, 0deg)) scale(1); } to { transform: rotate(calc(var(--rot, 0deg) + 360deg)) scale(1); } }
     </style>
 </head>
 <body oncontextmenu="return false;">
 
     <div id="app" class="relative w-full h-screen bg-black overflow-hidden">
 
-        <!-- HOME -->
         <div id="home-screen" class="screen visible items-center justify-center bg-[#130307]">
-            <h1 class="text-pink-500 text-6xl font-bold mb-20 tracking-tighter drop-shadow-[0_0_10px_#ff4081]">ERO MUSEUM</h1>
+            <h1 class="text-pink-500 text-7xl font-bold mb-4 tracking-tighter drop-shadow-[0_0_15px_#ff4081]">Ero Museum</h1>
+            <h2 class="text-pink-400 text-4xl font-bold mb-20 tracking-tighter drop-shadow-[0_0_10px_#ff4081]">Mode Select</h2>
             <div class="flex flex-col md:flex-row gap-8">
                 <button onclick="app.changeMode('RANDOM')" class="btn-erotic w-64 h-24 text-2xl font-bold rounded-lg gap-3">
                     <i class="fa-solid fa-shuffle"></i> RANDOM
@@ -190,15 +221,17 @@
                 <button onclick="app.changeMode('GALLERY')" class="btn-erotic w-64 h-24 text-2xl font-bold rounded-lg gap-3">
                     <i class="fa-solid fa-images"></i> GALLERY
                 </button>
+                <button onclick="app.changeMode('SLIDESHOW')" class="btn-erotic w-64 h-24 text-2xl font-bold rounded-lg gap-3">
+                    <i class="fa-solid fa-play"></i> SLIDESHOW
+                </button>
             </div>
             <button onclick="app.toggleFullscreen()" class="btn-erotic absolute bottom-8 right-8 w-14 h-14 rounded-full text-xl">
                 <i class="fa-solid fa-expand"></i>
             </button>
         </div>
 
-        <!-- RANDOM SCREEN -->
         <div id="random-screen" class="screen">
-            <div id="random-canvas" class="canvas-area bg-[#0a0104]"></div>
+            <div id="random-canvas" class="canvas-area bg-[#0a0104] cursor-pick"></div>
             
             <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-start pointer-events-none z-50">
                 <div class="pointer-events-auto">
@@ -210,7 +243,7 @@
                     <div class="flex gap-2 p-1 bg-[#130307] rounded-full border border-pink-900 shadow-xl">
                         <button onclick="app.setTool('PICK')" data-tool="PICK" class="tool-btn btn-erotic w-12 h-12 rounded-full active"><i class="fa-solid fa-hand-pointer"></i></button>
                         <button onclick="app.setTool('LOCK')" data-tool="LOCK" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-lock"></i></button>
-                        <button onclick="app.setTool('POP')" data-tool="POP" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-trash-can"></i></button>
+                        <button onclick="app.setTool('POP')" data-tool="POP" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-heart-crack"></i></button>
                         <button onclick="app.setTool('SOLO')" data-tool="SOLO" class="tool-btn btn-erotic w-12 h-12 rounded-full"><i class="fa-solid fa-eye"></i></button>
                     </div>
                 </div>
@@ -220,7 +253,6 @@
                 </div>
             </div>
 
-            <!-- RANDOM MENU -->
             <div id="side-menu" class="absolute top-0 left-0 w-80 h-full bg-[#130307f0] border-r border-pink-900 z-[60] transform -translate-x-full transition-transform duration-300 p-6 overflow-y-auto">
                 <div class="flex justify-end mb-2">
                     <button onclick="app.toggleMenu()" class="text-pink-300 hover:text-white text-2xl p-2"><i class="fa-solid fa-xmark"></i></button>
@@ -271,22 +303,63 @@
             <button onclick="app.toggleFullscreen()" class="btn-erotic absolute bottom-4 right-4 w-12 h-12 rounded-full"><i class="fa-solid fa-expand"></i></button>
         </div>
 
-        <!-- GALLERY SCREEN -->
         <div id="gallery-screen" class="screen">
-            <div id="gallery-canvas" class="canvas-area bg-[#070103]"></div>
-            <button onclick="app.changeMode('HOME')" class="btn-erotic absolute top-4 right-4 w-12 h-12 rounded"><i class="fa-solid fa-house"></i></button>
+            <div id="gallery-canvas" class="canvas-area bg-[#070103] cursor-pick"></div>
+            <button onclick="app.changeMode('HOME')" class="btn-erotic absolute top-4 right-4 w-12 h-12 rounded z-50"><i class="fa-solid fa-house"></i></button>
+            <button onclick="app.toggleFullscreen()" class="btn-erotic absolute top-20 right-4 w-12 h-12 rounded z-50"><i class="fa-solid fa-expand"></i></button>
 
-            <div class="absolute bottom-0 left-0 w-full h-24 bg-[#130307e6] border-t border-pink-900 flex items-center px-4 gap-3 z-50 overflow-x-auto">
+            <div id="gallery-palette-container" class="absolute bottom-0 left-0 w-full h-24 bg-[#130307e6] border-t border-pink-900 flex items-center px-4 gap-3 z-50 overflow-x-auto transition-transform duration-300">
+                <button onclick="app.togglePalette('gallery')" class="absolute top-1 right-2 text-pink-500 hover:text-white z-[60] text-lg px-2"><i class="fa-solid fa-xmark"></i></button>
                 <button onclick="document.getElementById('file-input').click()" class="palette-item w-[70px] h-[70px] flex flex-col items-center justify-center bg-[#2d0a15] text-pink-500 shrink-0 border border-pink-900">
                     <i class="fa-solid fa-plus text-xl"></i>
                     <span class="text-[8px]">UPLOAD</span>
                 </button>
                 <div id="palette-list" class="flex gap-2"></div>
-                <button onclick="app.toggleFullscreen()" class="btn-erotic ml-auto w-12 h-12 rounded-lg shrink-0"><i class="fa-solid fa-expand"></i></button>
             </div>
+            <button id="gallery-palette-open" onclick="app.togglePalette('gallery')" class="btn-erotic absolute bottom-4 right-4 w-12 h-12 rounded-full z-[60] hidden"><i class="fa-solid fa-palette"></i></button>
         </div>
 
-        <!-- SOLO SCREEN -->
+        <div id="slideshow-screen" class="screen">
+            <div id="slideshow-canvas" class="canvas-area bg-[#0a0104] flex items-center justify-center"></div>
+            
+            <button onclick="app.changeMode('HOME')" class="btn-erotic absolute top-4 right-4 w-12 h-12 rounded z-50"><i class="fa-solid fa-house"></i></button>
+            <button onclick="app.toggleFullscreen()" class="btn-erotic absolute top-20 right-4 w-12 h-12 rounded z-50"><i class="fa-solid fa-expand"></i></button>
+            
+            <div id="slideshow-controls" class="absolute top-4 left-4 flex gap-4 z-50 transition-transform duration-300">
+                <button onclick="app.toggleMenuSlideshow()" class="btn-erotic w-12 h-12 rounded"><i class="fa-solid fa-bars"></i></button>
+                <button id="slideshow-play-btn" onclick="app.toggleSlideshowPlay()" class="btn-erotic w-28 h-12 rounded font-bold text-green-400">START</button>
+            </div>
+
+            <div id="slideshow-side-menu" class="absolute top-0 left-0 w-80 h-[calc(100%-6rem)] bg-[#130307f0] border-r border-pink-900 z-[60] transform -translate-x-full transition-transform duration-300 p-6 overflow-y-auto">
+                <div class="flex justify-end mb-2">
+                    <button onclick="app.toggleMenuSlideshow()" class="text-pink-300 hover:text-white text-2xl p-2"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2"><span>表示間隔</span><span id="label-slide-interval">3.0s</span></div>
+                        <input type="range" class="w-full accent-pink-500" min="0.1" max="10.0" step="0.1" value="3.0" oninput="app.setSlideParam('interval', this.value)">
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-[10px] mb-2"><span>エロ加工度</span><span id="label-slide-ero">0%</span></div>
+                        <input type="range" class="w-full accent-pink-500" min="0" max="100" value="0" oninput="app.setSlideParam('eroDegree', this.value)">
+                    </div>
+
+                    <div id="slide-preset-groups" class="space-y-6 pt-4 border-t border-pink-900/50"></div>
+                </div>
+            </div>
+
+            <div id="slideshow-palette-container" class="absolute bottom-0 left-0 w-full h-24 bg-[#130307e6] border-t border-pink-900 flex items-center px-4 gap-3 z-50 overflow-x-auto transition-transform duration-300">
+                <button onclick="app.togglePalette('slideshow')" class="absolute top-1 right-2 text-pink-500 hover:text-white z-[60] text-lg px-2"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="document.getElementById('file-input').click()" class="palette-item w-[70px] h-[70px] flex flex-col items-center justify-center bg-[#2d0a15] text-pink-500 shrink-0 border border-pink-900">
+                    <i class="fa-solid fa-plus text-xl"></i>
+                    <span class="text-[8px]">UPLOAD</span>
+                </button>
+                <div id="slideshow-palette-list" class="flex gap-2"></div>
+            </div>
+            <button id="slideshow-palette-open" onclick="app.togglePalette('slideshow')" class="btn-erotic absolute bottom-4 right-4 w-12 h-12 rounded-full z-[60] hidden"><i class="fa-solid fa-palette"></i></button>
+        </div>
+
         <div id="solo-screen" class="screen bg-black">
             <button onclick="app.exitSolo()" class="btn-erotic absolute top-4 right-4 w-12 h-12 rounded z-[80] text-red-500 border-red-900">
                 <i class="fa-solid fa-xmark text-xl"></i>
@@ -313,7 +386,7 @@
 
     </div>
 
-    <input type="file" id="file-input" class="hidden" multiple accept="image/*" onchange="app.handleFiles(this.files)">
+    <input type="file" id="file-input" class="hidden" multiple accept="image/*,video/*" onchange="app.handleFiles(this.files)">
 
     <script>
         const app = {
@@ -325,8 +398,15 @@
                 opacity: 100, interval: 1000, sizeMin: 100, sizeMax: 300, eroDegree: 0,
                 filter: 'filter-none', frame: 'frame-none', animIn: 'none', animLoop: 'none'
             },
+            slideParams: {
+                opacity: 100, interval: 3000, eroDegree: 0,
+                filter: 'filter-none', frame: 'frame-none', animIn: 'none', animLoop: 'none'
+            },
             currentTool: 'PICK',
             intervalId: null,
+            slideIntervalId: null,
+            isSlidePlaying: false,
+            slideIndex: 0,
             zIndexCounter: 100,
             soloTarget: null,
             soloZoom: 1,
@@ -334,28 +414,32 @@
             mx: 0, my: 0,
 
             init() {
-                this.renderPresets('preset-groups', true);
+                this.renderPresets('preset-groups', true, false);
+                this.renderPresets('slide-preset-groups', true, true);
                 this.setupCoreEvents();
                 this.updateCounter();
+                this.setTool('PICK');
             },
 
             getPresetConfig() {
                 return {
                     filter: { title: 'エフェクト', opts: ['filter-pinky', 'filter-deep', 'filter-dream', 'filter-midnight', 'filter-glitch', 'filter-none'], 
                              names: ['桃酔', '淫夜', '白昼夢', '月蝕', '乱躁', 'OFF'] },
-                    frame: { title: '額縁', opts: ['frame-rose', 'frame-gold', 'frame-silk', 'frame-neon', 'frame-wood', 'frame-none'], 
+                    frame: { title: 'フレーム', opts: ['frame-rose', 'frame-gold', 'frame-silk', 'frame-neon', 'frame-wood', 'frame-none'], 
                              names: ['薔薇', '金細工', '緋絹', '淫光', '骨董', 'OFF'] },
-                    animIn: { title: '登場アニメ', opts: ['anim-in-kibin', 'anim-in-nettori', 'anim-in-shizuku', 'none'], 
-                              names: ['機敏', 'ねっとり', '雫', 'OFF'] },
-                    animLoop: { title: '表示後アニメ', opts: ['anim-loop-yure', 'anim-loop-kodou', 'anim-loop-merome', 'none'], 
-                               names: ['揺らぎ', '鼓動', '目眩', 'OFF'] }
+                    animIn: { title: 'インアニメ', opts: ['anim-in-kibin', 'anim-in-nettori', 'anim-in-shizuku', 'anim-in-fuwari', 'anim-in-zoom', 'none'], 
+                              names: ['機敏', 'ねっとり', '雫', 'ふわり', '迫り', 'OFF'] },
+                    animLoop: { title: 'ループアニメ', opts: ['anim-loop-yure', 'anim-loop-kodou', 'anim-loop-merome', 'anim-loop-fuwa', 'anim-loop-spin', 'none'], 
+                               names: ['揺らぎ', '鼓動', '目眩', '浮遊', '回転', 'OFF'] }
                 };
             },
 
-            renderPresets(containerId, includeAnims) {
+            renderPresets(containerId, includeAnims, isSlideshow = false) {
                 const config = this.getPresetConfig();
                 const container = document.getElementById(containerId);
                 container.innerHTML = '';
+                const targetParams = isSlideshow ? this.slideParams : this.params;
+                
                 Object.keys(config).forEach(key => {
                     if (!includeAnims && (key === 'animIn' || key === 'animLoop')) return;
                     const group = config[key];
@@ -365,13 +449,13 @@
                     grid.className = 'grid grid-cols-2 gap-2';
                     group.opts.forEach((opt, idx) => {
                         const btn = document.createElement('button');
-                        btn.className = `btn-erotic h-9 text-[10px] rounded ${this.params[key] === opt ? 'active' : ''}`;
+                        btn.className = `btn-erotic h-9 text-[10px] rounded ${targetParams[key] === opt ? 'active' : ''}`;
                         btn.innerText = group.names[idx];
                         btn.onclick = () => {
                             Array.from(grid.children).forEach(b => b.classList.remove('active'));
                             btn.classList.add('active');
-                            this.params[key] = opt;
-                            if(this.mode === 'SOLO') this.applySoloChanges();
+                            targetParams[key] = opt;
+                            if(this.mode === 'SOLO' && !isSlideshow) this.applySoloChanges();
                         };
                         grid.appendChild(btn);
                     });
@@ -383,6 +467,8 @@
             changeMode(m) {
                 if (this.mode !== 'SOLO') this.prevMode = this.mode;
                 if(this.mode === 'RANDOM' && m !== 'SOLO') this.togglePlay(false);
+                if(this.mode === 'SLIDESHOW' && m !== 'SOLO') this.toggleSlideshowPlay(false);
+                
                 this.mode = m;
                 document.querySelectorAll('.screen').forEach(s => s.classList.remove('visible'));
                 document.getElementById(`${m.toLowerCase()}-screen`).classList.add('visible');
@@ -393,10 +479,18 @@
                 const btn = document.getElementById('play-btn');
                 if (this.isPlaying) {
                     if (this.images.length === 0) { this.isPlaying = false; return; }
-                    btn.innerText = "STOP"; btn.classList.replace('text-green-400', 'text-red-500'); btn.classList.add('active');
+                    btn.innerText = "STOP"; 
+                    btn.classList.remove('text-green-400');
+                    btn.classList.add('text-red-500'); 
+                    btn.style.color = '#ef4444';
+                    btn.classList.add('active');
                     this.startInterval();
                 } else {
-                    btn.innerText = "START"; btn.classList.replace('text-red-500', 'text-green-400'); btn.classList.remove('active');
+                    btn.innerText = "START"; 
+                    btn.classList.remove('text-red-500'); 
+                    btn.style.color = '';
+                    btn.classList.add('text-green-400'); 
+                    btn.classList.remove('active');
                     clearInterval(this.intervalId);
                 }
             },
@@ -412,27 +506,48 @@
             },
 
             spawnImage() {
+                if(this.images.length === 0) return;
                 const src = this.images[Math.floor(Math.random() * this.images.length)];
-                const img = new Image();
-                img.src = src;
-                img.onload = () => {
-                    const aspect = img.width / img.height;
+                const isVideo = src.startsWith('data:video');
+                
+                const processMedia = (wOrig, hOrig, mediaEl) => {
+                    const aspect = wOrig / hOrig;
                     const baseSize = Math.random() * (this.params.sizeMax - this.params.sizeMin) + this.params.sizeMin;
                     let w, h;
                     if(aspect >= 1) { w = baseSize; h = baseSize / aspect; }
                     else { h = baseSize; w = baseSize * aspect; }
 
                     const obj = document.createElement('div');
-                    obj.className = `art-object ${this.params.frame} ${this.params.filter} ${this.params.animIn} ${this.params.animLoop}`;
+                    obj.className = `art-object ${this.params.frame} ${this.params.filter}`;
                     const x = Math.random() * (window.innerWidth - w);
                     const y = Math.random() * (window.innerHeight - h);
                     const rot = (Math.random() * 20) - 10;
 
                     Object.assign(obj.style, {
                         width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px',
-                        backgroundImage: `url(${src})`, zIndex: this.zIndexCounter++,
-                        opacity: this.params.opacity / 100, transform: `rotate(${rot}deg)`
+                        zIndex: this.zIndexCounter++, opacity: this.params.opacity / 100
                     });
+                    
+                    if(!isVideo) {
+                        obj.style.backgroundImage = `url(${src})`;
+                    } else {
+                        mediaEl.style.width = '100%'; mediaEl.style.height = '100%'; 
+                        mediaEl.style.objectFit = 'cover'; mediaEl.style.pointerEvents = 'none';
+                        mediaEl.autoplay = true; mediaEl.loop = true; mediaEl.muted = true;
+                        obj.appendChild(mediaEl);
+                    }
+
+                    obj.style.setProperty('--rot', `${rot}deg`);
+                    obj.style.transform = `rotate(${rot}deg)`;
+
+                    if (this.params.animIn !== 'none') {
+                        obj.classList.add(this.params.animIn);
+                        obj.addEventListener('animationend', (e) => {
+                            if (e.animationName.startsWith('in')) obj.classList.add(this.params.animLoop);
+                        }, { once: true });
+                    } else {
+                        obj.classList.add(this.params.animLoop);
+                    }
 
                     const overlay = document.createElement('div');
                     overlay.className = 'ero-overlay';
@@ -450,34 +565,110 @@
                         this.updateCounter();
                     }
                 };
+
+                if(isVideo) {
+                    const vid = document.createElement('video');
+                    vid.src = src;
+                    vid.onloadedmetadata = () => processMedia(vid.videoWidth, vid.videoHeight, vid);
+                } else {
+                    const img = new Image();
+                    img.src = src;
+                    img.onload = () => processMedia(img.width, img.height, null);
+                }
             },
 
             attachEvents(el) {
+                let lastTapTime = 0;
+                
                 el.addEventListener('pointerdown', (e) => {
                     e.stopPropagation();
+                    
+                    const currentTime = new Date().getTime();
+                    const tapLength = currentTime - lastTapTime;
+                    if (tapLength < 300 && tapLength > 0) {
+                        if(this.currentTool === 'PICK' || this.currentTool === 'SOLO') {
+                            this.enterSolo(el);
+                            e.preventDefault();
+                            return;
+                        }
+                    }
+                    lastTapTime = currentTime;
+
                     if(this.currentTool === 'LOCK') { el.classList.toggle('locked'); return; }
-                    if(el.classList.contains('locked') && this.currentTool !== 'PICK') return;
+                    if(el.classList.contains('locked') && this.currentTool === 'POP') return;
 
                     if(this.currentTool === 'POP') { this.burstEffect(el, e.clientX, e.clientY); return; }
                     if(this.currentTool === 'SOLO') { this.enterSolo(el); return; }
                     if(this.currentTool === 'PICK') this.startDrag(e, el);
                 });
 
+                // ピンチズーム対応 (Touch events)
+                let initialDistance = null;
+                let initialWidth = null;
+                let initialHeight = null;
+                let initialLeft = null;
+                let initialTop = null;
+
+                el.addEventListener('touchstart', (e) => {
+                    if (e.touches.length === 2 && this.currentTool === 'PICK') {
+                        initialDistance = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                        initialWidth = parseFloat(el.style.width);
+                        initialHeight = parseFloat(el.style.height);
+                        initialLeft = parseFloat(el.style.left);
+                        initialTop = parseFloat(el.style.top);
+                    }
+                }, {passive: false});
+
+                el.addEventListener('touchmove', (e) => {
+                    if (e.touches.length === 2 && this.currentTool === 'PICK' && initialDistance) {
+                        e.preventDefault();
+                        const currentDistance = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                        const scaleChange = currentDistance / initialDistance;
+                        
+                        const newWidth = initialWidth * scaleChange;
+                        const newHeight = initialHeight * scaleChange;
+                        const dx = (newWidth - initialWidth) / 2;
+                        const dy = (newHeight - initialHeight) / 2;
+                        
+                        el.style.width = newWidth + 'px';
+                        el.style.height = newHeight + 'px';
+                        el.style.left = (initialLeft - dx) + 'px';
+                        el.style.top = (initialTop - dy) + 'px';
+                    }
+                }, {passive: false});
+
+                el.addEventListener('touchend', (e) => {
+                    if (e.touches.length < 2) {
+                        initialDistance = null;
+                    }
+                });
+
                 el.addEventListener('wheel', (e) => {
-                    if(this.mode !== 'RANDOM') return;
+                    if(this.mode === 'SOLO') return;
+                    if(this.currentTool !== 'PICK') return;
                     e.preventDefault();
                     const scaleChange = e.deltaY < 0 ? 1.05 : 0.95;
                     const rect = el.getBoundingClientRect();
-                    el.style.width = (rect.width * scaleChange) + 'px';
-                    el.style.height = (rect.height * scaleChange) + 'px';
+                    
+                    const w = parseFloat(el.style.width);
+                    const h = parseFloat(el.style.height);
+                    const newWidth = w * scaleChange;
+                    const newHeight = h * scaleChange;
+                    
+                    const dx = (newWidth - w) / 2;
+                    const dy = (newHeight - h) / 2;
+                    
+                    el.style.width = newWidth + 'px';
+                    el.style.height = newHeight + 'px';
+                    el.style.left = (parseFloat(el.style.left || rect.left) - dx) + 'px';
+                    el.style.top = (parseFloat(el.style.top || rect.top) - dy) + 'px';
                 }, {passive: false});
             },
 
             burstEffect(el, x, y) {
                 const rect = el.getBoundingClientRect();
-                const src = el.style.backgroundImage;
+                const src = el.style.backgroundImage !== '' ? el.style.backgroundImage : 'none';
                 
-                // Heart Crack Effect
                 const b = document.createElement('div');
                 b.className = 'fixed pointer-events-none z-[10000] text-pink-500 text-3xl';
                 b.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
@@ -492,33 +683,33 @@
                     if(o<=0) { clearInterval(heartAnim); b.remove(); }
                 }, 30);
 
-                // Shrapnel / Fragmentation Effect
-                const rows = 3, cols = 3;
-                const sw = rect.width / cols;
-                const sh = rect.height / rows;
-                for(let r=0; r<rows; r++) {
-                    for(let c=0; c<cols; c++) {
-                        const frag = document.createElement('div');
-                        frag.className = 'shrapnel';
-                        Object.assign(frag.style, {
-                            width: sw + 'px', height: sh + 'px',
-                            left: (rect.left + c * sw) + 'px',
-                            top: (rect.top + r * sh) + 'px',
-                            backgroundImage: src,
-                            backgroundPosition: `${-c * sw}px ${-r * sh}px`,
-                            backgroundSize: `${rect.width}px ${rect.height}px`
-                        });
-                        const angle = Math.random() * Math.PI * 2;
-                        const dist = 100 + Math.random() * 200;
-                        frag.style.setProperty('--tw-x', Math.cos(angle) * dist + 'px');
-                        frag.style.setProperty('--tw-y', Math.sin(angle) * dist + 'px');
-                        frag.style.setProperty('--tw-r', (Math.random() * 360) + 'deg');
-                        document.body.appendChild(frag);
-                        setTimeout(() => frag.remove(), 800);
+                if(src !== 'none') {
+                    const rows = 3, cols = 3;
+                    const sw = rect.width / cols;
+                    const sh = rect.height / rows;
+                    for(let r=0; r<rows; r++) {
+                        for(let c=0; c<cols; c++) {
+                            const frag = document.createElement('div');
+                            frag.className = 'shrapnel';
+                            Object.assign(frag.style, {
+                                width: sw + 'px', height: sh + 'px',
+                                left: (rect.left + c * sw) + 'px',
+                                top: (rect.top + r * sh) + 'px',
+                                backgroundImage: src,
+                                backgroundPosition: `${-c * sw}px ${-r * sh}px`,
+                                backgroundSize: `${rect.width}px ${rect.height}px`
+                            });
+                            const angle = Math.random() * Math.PI * 2;
+                            const dist = 100 + Math.random() * 200;
+                            frag.style.setProperty('--tw-x', Math.cos(angle) * dist + 'px');
+                            frag.style.setProperty('--tw-y', Math.sin(angle) * dist + 'px');
+                            frag.style.setProperty('--tw-r', (Math.random() * 360) + 'deg');
+                            document.body.appendChild(frag);
+                            setTimeout(() => frag.remove(), 800);
+                        }
                     }
                 }
 
-                // Small particles
                 for(let i=0; i<10; i++){
                     const p = document.createElement('div');
                     p.className = 'particle w-2 h-2 bg-pink-400 rounded-full';
@@ -559,7 +750,7 @@
                 document.getElementById('label-solo-ero').innerText = Math.round(currentEro) + '%';
 
                 this.changeMode('SOLO');
-                this.renderPresets('solo-presets', false);
+                this.renderPresets('solo-presets', false, false);
                 this.soloZoom = 1;
                 const container = document.getElementById('solo-img-container');
                 container.innerHTML = '';
@@ -607,56 +798,262 @@
             handleFiles(files) {
                 Array.from(files).forEach(f => {
                     const reader = new FileReader();
-                    reader.onload = (e) => { this.images.push(e.target.result); this.addPalette(e.target.result); };
+                    reader.onload = (e) => { 
+                        this.images.push(e.target.result); 
+                        this.addPalette(e.target.result); 
+                    };
                     reader.readAsDataURL(f);
                 });
             },
 
             addPalette(src) {
-                const div = document.createElement('div');
-                div.className = 'palette-item w-[70px] h-[70px] bg-cover bg-center shrink-0 border border-pink-900 rounded cursor-grab';
-                div.style.backgroundImage = `url(${src})`;
-                div.addEventListener('pointerdown', (e) => {
-                    if(e.button === 2) return;
-                    const ghost = div.cloneNode(true);
-                    Object.assign(ghost.style, { position: 'fixed', zIndex: 10000, pointerEvents: 'none' });
-                    document.body.appendChild(ghost);
-                    const move = (ev) => { ghost.style.left = (ev.clientX - 35) + 'px'; ghost.style.top = (ev.clientY - 35) + 'px'; };
-                    const up = (ev) => {
-                        document.body.removeChild(ghost);
-                        const canvas = document.getElementById('gallery-canvas');
-                        const rect = canvas.getBoundingClientRect();
-                        if(ev.clientY < rect.bottom && ev.clientY > rect.top) this.spawnGalleryImg(src, ev.clientX, ev.clientY);
-                        document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+                const isVideo = src.startsWith('data:video');
+                const thumbnail = isVideo ? 'https://via.placeholder.com/70x70/2d0a15/ff4081?text=VIDEO' : `url(${src})`;
+
+                const createItem = (targetId, isGallery) => {
+                    const div = document.createElement('div');
+                    div.className = 'palette-item w-[70px] h-[70px] bg-cover bg-center shrink-0 border border-pink-900 rounded cursor-pointer';
+                    div.style.backgroundImage = thumbnail;
+                    
+                    if (isGallery) {
+                        div.classList.add('cursor-grab');
+                        div.addEventListener('pointerdown', (e) => {
+                            if(e.button === 2) return;
+                            const ghost = div.cloneNode(true);
+                            Object.assign(ghost.style, { position: 'fixed', zIndex: 10000, pointerEvents: 'none' });
+                            document.body.appendChild(ghost);
+                            const move = (ev) => { ghost.style.left = (ev.clientX - 35) + 'px'; ghost.style.top = (ev.clientY - 35) + 'px'; };
+                            const up = (ev) => {
+                                document.body.removeChild(ghost);
+                                const canvas = document.getElementById('gallery-canvas');
+                                const rect = canvas.getBoundingClientRect();
+                                if(ev.clientY < rect.bottom && ev.clientY > rect.top) this.spawnGalleryImg(src, ev.clientX, ev.clientY);
+                                document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+                            };
+                            document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+                        });
+                    }
+                    div.oncontextmenu = (e) => { 
+                        e.preventDefault(); 
+                        if(confirm("パレットから削除しますか？")) {
+                            const idx = this.images.indexOf(src);
+                            if(idx > -1) this.images.splice(idx, 1);
+                            div.remove();
+                        }
                     };
-                    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
-                });
-                div.oncontextmenu = (e) => { e.preventDefault(); if(confirm("パレットから削除しますか？")) div.remove(); };
-                document.getElementById('palette-list').appendChild(div);
+                    document.getElementById(targetId).appendChild(div);
+                };
+
+                createItem('palette-list', true);
+                createItem('slideshow-palette-list', false);
             },
 
             spawnGalleryImg(src, x, y) {
-                const img = new Image();
-                img.src = src;
-                img.onload = () => {
-                    const aspect = img.width / img.height;
+                const isVideo = src.startsWith('data:video');
+                const onLoad = (wOrig, hOrig, mediaEl) => {
+                    const aspect = wOrig / hOrig;
                     const w = 300, h = 300 / aspect;
                     const obj = document.createElement('div');
                     obj.className = 'art-object frame-none filter-none';
-                    Object.assign(obj.style, { width: w+'px', height: h+'px', left: (x-w/2)+'px', top: (y-h/2)+'px', backgroundImage: `url(${src})`, zIndex: this.zIndexCounter++ });
+                    Object.assign(obj.style, { width: w+'px', height: h+'px', left: (x-w/2)+'px', top: (y-h/2)+'px', zIndex: this.zIndexCounter++ });
+                    
+                    if(!isVideo) {
+                        obj.style.backgroundImage = `url(${src})`;
+                    } else {
+                        mediaEl.style.width = '100%'; mediaEl.style.height = '100%'; 
+                        mediaEl.style.objectFit = 'cover'; mediaEl.style.pointerEvents = 'none';
+                        mediaEl.autoplay = true; mediaEl.loop = true; mediaEl.muted = true;
+                        obj.appendChild(mediaEl);
+                    }
+
                     const overlay = document.createElement('div');
                     overlay.className = 'ero-overlay'; overlay.style.display = 'none';
                     obj.appendChild(overlay);
-                    obj.addEventListener('wheel', (e) => {
-                        e.preventDefault();
-                        const s = e.deltaY < 0 ? 1.1 : 0.9;
-                        const r = obj.getBoundingClientRect();
-                        obj.style.width = (r.width*s)+'px'; obj.style.height = (r.height*s)+'px';
+                    
+                    let lastTapTime = 0;
+                    obj.addEventListener('pointerdown', (e) => {
+                        const currentTime = new Date().getTime();
+                        const tapLength = currentTime - lastTapTime;
+                        if (tapLength < 300 && tapLength > 0) {
+                            if(this.currentTool === 'PICK' || this.currentTool === 'SOLO') {
+                                this.enterSolo(obj);
+                                e.preventDefault();
+                                return;
+                            }
+                        }
+                        lastTapTime = currentTime;
+
+                        if(e.button!==2 && this.currentTool === 'PICK') this.startDrag(e, obj); 
+                    });
+
+                    // Pinch zoom
+                    let initialDistance = null;
+                    let initialWidth = null;
+                    let initialHeight = null;
+                    let initialLeft = null;
+                    let initialTop = null;
+
+                    obj.addEventListener('touchstart', (e) => {
+                        if (e.touches.length === 2 && this.currentTool === 'PICK') {
+                            initialDistance = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                            initialWidth = parseFloat(obj.style.width);
+                            initialHeight = parseFloat(obj.style.height);
+                            initialLeft = parseFloat(obj.style.left);
+                            initialTop = parseFloat(obj.style.top);
+                        }
                     }, {passive: false});
+
+                    obj.addEventListener('touchmove', (e) => {
+                        if (e.touches.length === 2 && this.currentTool === 'PICK' && initialDistance) {
+                            e.preventDefault();
+                            const currentDistance = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                            const scaleChange = currentDistance / initialDistance;
+                            
+                            const newWidth = initialWidth * scaleChange;
+                            const newHeight = initialHeight * scaleChange;
+                            const dx = (newWidth - initialWidth) / 2;
+                            const dy = (newHeight - initialHeight) / 2;
+                            
+                            obj.style.width = newWidth + 'px';
+                            obj.style.height = newHeight + 'px';
+                            obj.style.left = (initialLeft - dx) + 'px';
+                            obj.style.top = (initialTop - dy) + 'px';
+                        }
+                    }, {passive: false});
+
+                    obj.addEventListener('touchend', (e) => {
+                        if (e.touches.length < 2) {
+                            initialDistance = null;
+                        }
+                    });
+
+                    obj.addEventListener('wheel', (e) => {
+                        if(this.currentTool !== 'PICK') return;
+                        e.preventDefault();
+                        const s = e.deltaY < 0 ? 1.05 : 0.95;
+                        const wStr = parseFloat(obj.style.width);
+                        const hStr = parseFloat(obj.style.height);
+                        const nw = wStr * s;
+                        const nh = hStr * s;
+                        const dx = (nw - wStr) / 2;
+                        const dy = (nh - hStr) / 2;
+                        obj.style.width = nw+'px'; obj.style.height = nh+'px';
+                        obj.style.left = (parseFloat(obj.style.left) - dx) + 'px';
+                        obj.style.top = (parseFloat(obj.style.top) - dy) + 'px';
+                    }, {passive: false});
+                    
                     obj.oncontextmenu = (e) => { e.preventDefault(); obj.remove(); };
-                    obj.ondblclick = () => this.enterSolo(obj);
-                    obj.addEventListener('pointerdown', (e) => { if(e.button!==2) this.startDrag(e, obj); });
                     document.getElementById('gallery-canvas').appendChild(obj);
+                }
+
+                if(isVideo) {
+                    const vid = document.createElement('video');
+                    vid.src = src;
+                    vid.onloadedmetadata = () => onLoad(vid.videoWidth, vid.videoHeight, vid);
+                } else {
+                    const img = new Image();
+                    img.src = src;
+                    img.onload = () => onLoad(img.width, img.height, null);
+                }
+            },
+
+            // --- Slideshow Logic ---
+            toggleSlideshowPlay(force) {
+                this.isSlidePlaying = (force !== undefined) ? force : !this.isSlidePlaying;
+                const btn = document.getElementById('slideshow-play-btn');
+                if (this.isSlidePlaying) {
+                    if (this.images.length === 0) { this.isSlidePlaying = false; return; }
+                    btn.innerText = "STOP"; 
+                    btn.classList.remove('text-green-400');
+                    btn.classList.add('text-red-500');
+                    btn.style.color = '#ef4444';
+                    btn.classList.add('active');
+                    this.startSlideshowInterval();
+                } else {
+                    btn.innerText = "START"; 
+                    btn.classList.remove('text-red-500');
+                    btn.style.color = '';
+                    btn.classList.add('text-green-400'); 
+                    btn.classList.remove('active');
+                    clearInterval(this.slideIntervalId);
+                }
+            },
+
+            startSlideshowInterval() {
+                clearInterval(this.slideIntervalId);
+                this.showNextSlide();
+                this.slideIntervalId = setInterval(() => this.showNextSlide(), this.slideParams.interval);
+            },
+
+            showNextSlide() {
+                if(this.images.length === 0) return;
+                const canvas = document.getElementById('slideshow-canvas');
+                canvas.innerHTML = '';
+                
+                if(this.slideIndex >= this.images.length) this.slideIndex = 0;
+                const src = this.images[this.slideIndex];
+                this.slideIndex = (this.slideIndex + 1) % this.images.length;
+                
+                const isVideo = src.startsWith('data:video');
+                const canvasRect = canvas.getBoundingClientRect();
+                
+                const onLoad = (wOrig, hOrig, mediaEl) => {
+                    const aspect = wOrig / hOrig;
+                    let w = canvasRect.width * 0.8;
+                    let h = w / aspect;
+                    if(h > canvasRect.height * 0.8) {
+                        h = canvasRect.height * 0.8;
+                        w = h * aspect;
+                    }
+
+                    const obj = document.createElement('div');
+                    obj.className = `art-object ${this.slideParams.frame} ${this.slideParams.filter}`;
+                    Object.assign(obj.style, {
+                        width: w + 'px', height: h + 'px',
+                        zIndex: 100, opacity: this.slideParams.opacity / 100,
+                        position: 'relative', left: 'auto', top: 'auto',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center'
+                    });
+                    
+                    if(!isVideo) {
+                        obj.style.backgroundImage = `url(${src})`;
+                    } else {
+                        mediaEl.style.width = '100%'; mediaEl.style.height = '100%';
+                        mediaEl.style.objectFit = 'contain';
+                        mediaEl.autoplay = true; mediaEl.loop = true; mediaEl.muted = true;
+                        obj.appendChild(mediaEl);
+                    }
+
+                    obj.style.setProperty('--rot', '0deg');
+                    obj.style.transform = 'rotate(0deg)';
+
+                    if (this.slideParams.animIn !== 'none') {
+                        obj.classList.add(this.slideParams.animIn);
+                        obj.addEventListener('animationend', (e) => {
+                            if (e.animationName.startsWith('in')) obj.classList.add(this.slideParams.animLoop);
+                        }, { once: true });
+                    } else {
+                        obj.classList.add(this.slideParams.animLoop);
+                    }
+
+                    const overlay = document.createElement('div');
+                    overlay.className = 'ero-overlay';
+                    const p = this.slideParams.eroDegree / 100;
+                    overlay.style.backgroundColor = `rgba(255, 20, 100, ${p})`;
+                    overlay.style.display = p > 0 ? 'block' : 'none';
+                    obj.appendChild(overlay);
+
+                    canvas.appendChild(obj);
+                };
+
+                if(isVideo) {
+                    const vid = document.createElement('video');
+                    vid.src = src;
+                    vid.onloadedmetadata = () => onLoad(vid.videoWidth, vid.videoHeight, vid);
+                } else {
+                    const img = new Image();
+                    img.src = src;
+                    img.onload = () => onLoad(img.width, img.height, null);
                 }
             },
 
@@ -666,6 +1063,14 @@
                 if(k === 'interval') { l += 's'; this.params.interval = v*1000; if(this.isPlaying) this.startInterval(); }
                 if(k === 'opacity' || k === 'eroDegree') l += '%';
                 document.getElementById(`label-${k === 'eroDegree' ? 'ero' : k}`).innerText = l;
+            },
+
+            setSlideParam(k, v) {
+                this.slideParams[k] = parseFloat(v);
+                let l = v;
+                if(k === 'interval') { l += 's'; this.slideParams.interval = v*1000; if(this.isSlidePlaying) this.startSlideshowInterval(); }
+                if(k === 'opacity' || k === 'eroDegree') l += '%';
+                document.getElementById(`label-slide-${k === 'eroDegree' ? 'ero' : k}`).innerText = l;
             },
 
             updateSizeRange() {
@@ -679,11 +1084,43 @@
             },
 
             toggleMenu() { document.getElementById('side-menu').classList.toggle('-translate-x-full'); },
+            toggleMenuSlideshow() { 
+                const menu = document.getElementById('slideshow-side-menu');
+                const controls = document.getElementById('slideshow-controls');
+                const isClosed = menu.classList.contains('-translate-x-full');
+                
+                if (isClosed) {
+                    menu.classList.remove('-translate-x-full');
+                    controls.style.transform = 'translateX(320px)';
+                } else {
+                    menu.classList.add('-translate-x-full');
+                    controls.style.transform = 'translateX(0)';
+                }
+            },
             
+            togglePalette(modeName) {
+                const container = document.getElementById(`${modeName}-palette-container`);
+                const openBtn = document.getElementById(`${modeName}-palette-open`);
+                if (container.classList.contains('translate-y-full')) {
+                    container.classList.remove('translate-y-full');
+                    openBtn.classList.add('hidden');
+                } else {
+                    container.classList.add('translate-y-full');
+                    openBtn.classList.remove('hidden');
+                }
+            },
+
             setTool(t) {
                 this.currentTool = t;
                 document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === t));
-                document.getElementById('random-canvas').classList.toggle('cursor-pop', t === 'POP');
+                
+                ['random-canvas', 'gallery-canvas'].forEach(id => {
+                    const canvas = document.getElementById(id);
+                    if(canvas) {
+                        canvas.classList.remove('cursor-pop', 'cursor-pick', 'cursor-lock', 'cursor-solo');
+                        canvas.classList.add(`cursor-${t.toLowerCase()}`);
+                    }
+                });
             },
 
             toggleFullscreen() {
@@ -720,12 +1157,47 @@
                 document.addEventListener('mouseup', (e) => { if(e.button === 1) clearInterval(this.burstInterval); });
                 document.addEventListener('mousemove', (e) => { this.mx = e.clientX; this.my = e.clientY; });
 
-                document.getElementById('solo-viewport').addEventListener('wheel', (e) => {
+                const soloViewport = document.getElementById('solo-viewport');
+                soloViewport.addEventListener('wheel', (e) => {
                     if(this.mode !== 'SOLO') return;
                     e.preventDefault();
                     this.soloZoom = Math.max(0.1, this.soloZoom + (e.deltaY < 0 ? 0.1 : -0.1));
                     document.getElementById('solo-img-container').style.transform = `scale(${this.soloZoom})`;
                 }, {passive: false});
+
+                // Solo mode touch pinch zoom
+                let soloInitialDist = null;
+                let soloInitialZoom = null;
+
+                soloViewport.addEventListener('touchstart', (e) => {
+                    if (this.mode === 'SOLO' && e.touches.length === 2) {
+                        soloInitialDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                        soloInitialZoom = this.soloZoom;
+                        e.preventDefault();
+                    }
+                }, {passive: false});
+
+                soloViewport.addEventListener('touchmove', (e) => {
+                    if (this.mode === 'SOLO' && e.touches.length === 2 && soloInitialDist) {
+                        e.preventDefault();
+                        const currentDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+                        this.soloZoom = Math.max(0.1, soloInitialZoom * (currentDist / soloInitialDist));
+                        document.getElementById('solo-img-container').style.transform = `scale(${this.soloZoom})`;
+                    }
+                }, {passive: false});
+
+                soloViewport.addEventListener('touchend', (e) => {
+                    if (e.touches.length < 2) soloInitialDist = null;
+                });
+
+                // T Key Tool Toggle
+                document.addEventListener('keydown', (e) => {
+                    if(e.key.toLowerCase() === 't') {
+                        const tools = ['PICK', 'LOCK', 'POP', 'SOLO'];
+                        const idx = (tools.indexOf(this.currentTool) + 1) % tools.length;
+                        this.setTool(tools[idx]);
+                    }
+                });
             }
         };
 
